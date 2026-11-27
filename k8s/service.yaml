@@ -6,7 +6,7 @@ metadata:
 spec:
   type: LoadBalancer               # sur Docker Desktop : publié sur localhost
   selector:
-    app: TODO                      # le label des pods du Deployment
+    app: fablab-api                      # le label des pods du Deployment
   ports:
     - port: 8081                   # l'API répondra sur localhost:8081
-      targetPort: TODO             # le port du conteneur
+      targetPort: 8080             # le port du conteneur

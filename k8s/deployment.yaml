@@ -11,28 +11,32 @@ spec:
   template:
     metadata:
       labels:
-        app: TODO                  # le même label que dans le selector
+        app: fablab-api
     spec:
       containers:
         - name: api
-          image: TODO              # l'image construite à la première partie : fablab-api:1.1.0
+          image: ghcr.io/parmesimon/fablab-api:latest
           imagePullPolicy: IfNotPresent
           env:
             - name: SPRING_PROFILES_ACTIVE
-              value: TODO          # le profil qui n'a pas besoin de base : h2
+              value: h2
+            - name: DB_USER
+              value: fablab
+            - name: DB_PASSWORD
+              value: fablab
           ports:
             - containerPort: 8080
           # Étape 4 : décommenter les deux sondes, puis kubectl apply -f k8s/
-          # readinessProbe:
-          #   httpGet:
-          #     path: /actuator/health/readiness
-          #     port: 8080
-          #   initialDelaySeconds: 10
-          # livenessProbe:
-          #   httpGet:
-          #     path: /actuator/health/liveness
-          #     port: 8080
-          #   initialDelaySeconds: 30
+          readinessProbe:
+             httpGet:
+               path: /actuator/health/readiness
+               port: 8080
+             initialDelaySeconds: 10
+          livenessProbe:
+             httpGet:
+               path: /actuator/health/liveness
+               port: 8080
+             initialDelaySeconds: 30
           resources:
             requests:
               memory: 384Mi
